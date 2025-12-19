@@ -1,0 +1,78 @@
+site_name: Media-ETL Pipeline
+site_description: Automated music & video processing with confidence-gated intelligence
+site_author: Your Organization
+site_url: https://your-github-username.github.io/media-etl-pipeline/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+
+plugins:
+  - search
+  - mermaid2
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist
+  - pymdownx.emoji
+  - tables
+  - toc:
+      permalink: true
+  - md_in_html
+
+nav:
+  - Home: index.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Data Flow Diagrams: architecture/data-flow.md
+      - Confidence Gate: architecture/confidence-gate.md
+  - Setup:
+      - Quick Start: setup/quickstart.md
+      - Prerequisites: setup/prerequisites.md
+      - Post-Deployment: setup/post-deployment.md
+  - Configuration:
+      - Environment Variables: configuration/env-vars.md
+      - Nginx Proxy Manager: configuration/npm.md
+      - slskd (Soulseek): configuration/slskd.md
+      - Rclone: configuration/rclone.md
+      - Beets: configuration/beets.md
+  - Troubleshooting:
+      - Common Issues: troubleshooting/common-issues.md
+      - Container Logs: troubleshooting/logs.md
+      - Performance: troubleshooting/performance.md
+  - Customization:
+      - Confidence Thresholds: customization/confidence.md
+      - Adding Media Types: customization/media-types.md
+      - Custom Workflows: customization/workflows.md
+  - Reference:
+      - Technical Specification: reference/specification.md
+      - Architecture Details: reference/architecture.md
+      - External Links: reference/links.md
