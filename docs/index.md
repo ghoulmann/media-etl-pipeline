@@ -25,6 +25,7 @@ This repository provides a multi-stage ETL (Extract, Transform, Load) pipeline f
 ## 🚀 Quick Start
 
 1. **Clone & Configure:**
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/media-etl-pipeline.git
    cd media-etl-pipeline
@@ -34,6 +35,7 @@ This repository provides a multi-stage ETL (Extract, Transform, Load) pipeline f
 2. **Update `.env`** — Set storage paths, NAS mount, GitHub username, rclone credentials
 
 3. **Deploy:**
+
    ```bash
    docker compose up -d
    ```

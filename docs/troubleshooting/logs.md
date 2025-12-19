@@ -37,7 +37,7 @@ docker compose logs --since 1h <service-name>
 
 ### Sifter Processing File
 
-```
+```yaml
 2025-01-01 14:30:45 - Detected: /watch/track01.mp3
 2025-01-01 14:30:46 - Running Chromaprint...
 2025-01-01 14:30:48 - Beets confidence: 0.92
@@ -47,7 +47,7 @@ docker compose logs --since 1h <service-name>
 
 ### Low Confidence Move
 
-```
+```yaml
 2025-01-01 14:31:00 - Detected: /watch/mystery.mp3
 2025-01-01 14:31:02 - Beets confidence: 0.65
 2025-01-01 14:31:03 - ⚠️ Low confidence
@@ -56,7 +56,7 @@ docker compose logs --since 1h <service-name>
 
 ### Rclone Sync
 
-```
+```yml
 2025-01-01 03:00:00 - Rclone sync triggered
 2025-01-01 03:00:05 - Checking file ages...
 2025-01-01 03:00:10 - Moving 5 files to NAS

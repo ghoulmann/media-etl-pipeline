@@ -33,6 +33,7 @@ For each service, create a **Proxy Host** in NPM (Hosts → Proxy Hosts → Add 
 | `home.example.local` | `landing-page` | `80` | Landing Dashboard |
 
 **Example (slskd):**
+
 1. NPM UI → Hosts → Proxy Hosts → Add Proxy Host
 2. **Domain Names:** `slskd.example.local`
 3. **Forward Hostname/IP:** `slskd`

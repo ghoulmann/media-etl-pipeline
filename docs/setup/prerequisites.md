@@ -20,6 +20,7 @@ Recommendation for 1TB staging drive:
 If using NAS storage:
 
 1. Mount NAS on host before starting containers
+
    ```bash
    sudo mount -t nfs 192.168.1.100:/export/music /mnt/tnas/music
    ```
@@ -27,6 +28,7 @@ If using NAS storage:
 2. Ensure mount is persistent (add to `/etc/fstab`)
 
 3. Verify permissions:
+
    ```bash
    touch /mnt/tnas/music/test.txt
    rm /mnt/tnas/music/test.txt

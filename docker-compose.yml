@@ -1,0 +1,134 @@
+networks:
+  proxy-tier:
+    driver: bridge
+
+services:
+  proxy:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: media-gateway
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - ${DATA_DIR}/${PROXY_DATA_PATH}:/data
+      - ${DATA_DIR}/${PROXY_LETSENCRYPT_PATH}:/etc/letsencrypt
+    networks:
+      - proxy-tier
+    healthcheck:
+      test: ["CMD", "/usr/bin/check-health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  slskd:
+    image: ghcr.io/slskd/slskd:latest
+    container_name: slskd
+    networks:
+      - proxy-tier
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+    volumes:
+      - ${DATA_DIR}/slskd/config:/app/config
+      - ${DATA_DIR}/downloads/incomplete:/app/downloads/incomplete
+      - ${DATA_DIR}/downloads/complete:/app/downloads/complete
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5030 || exit 1"]
+      interval: 30s
+      retries: 3
+
+  sifter:
+    image: ghcr.io/${GITHUB_USERNAME}/media-etl/sifter:latest
+    container_name: sifter
+    restart: unless-stopped
+    networks:
+      - proxy-tier
+    volumes:
+      - ${DATA_DIR}/downloads/complete:/watch
+      - ${DATA_DIR}/manual_staging:/manual_staging
+      - ${NAS_MUSIC_MOUNT}:/mnt/nas/music
+    environment:
+      - BEETS_CONFIDENCE=0.90
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f inotifywait || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ofelia:
+    image: mcuadros/ofelia:latest
+    container_name: ofelia-scheduler
+    restart: unless-stopped
+    networks:
+      - proxy-tier
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: daemon --docker --swarm=false
+    healthcheck:
+      test: ["CMD-SHELL", "ps aux | grep ofelia | grep -v grep || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  rclone-sync:
+    image: rclone/rclone:latest
+    container_name: rclone-sync
+    networks:
+      - proxy-tier
+    volumes:
+      - ${DATA_DIR}/${RCLONE_CONFIG_PATH}:/config/rclone/rclone.conf:ro
+      - ${DATA_DIR}/manual_staging/ready_to_upload:/data
+    environment:
+      - RCLONE_CONFIG=/config/rclone/rclone.conf
+    labels:
+      ofelia: "enabled"
+      ofelia.enabled: "true"
+      ofelia.schedule: "@daily"
+      ofelia.task: "rclone-sync"
+    entrypoint: sh -c
+    command: >
+      rclone move /data remote:NAS_Music
+      --min-age 15m
+      --delete-empty-src-dirs
+      --config /config/rclone/rclone.conf
+      --log-file /tmp/rclone.log
+      --log-level INFO
+
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: dozzle
+    networks:
+      - proxy-tier
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    networks:
+      - proxy-tier
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${DATA_DIR}/portainer:/data
+
+  landing:
+    image: nginx:alpine
+    container_name: landing-page
+    networks:
+      - proxy-tier
+    volumes:
+      - ./proxy/landing/index.html:/usr/share/nginx/html/index.html:ro
+    restart: unless-stopped
+
+  docs:
+    image: nginx:alpine
+    container_name: docs
+    networks:
+      - proxy-tier
+    volumes:
+      - ./docs/site:/usr/share/nginx/html:ro
+    restart: unless-stopped
+    profiles:
+      - docs
+

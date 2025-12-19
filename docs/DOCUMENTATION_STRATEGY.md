@@ -8,6 +8,7 @@
 ## Current State Assessment
 
 ### Strengths
+
 - ✓ Comprehensive README with architecture overview
 - ✓ Setup guide with step-by-step instructions
 - ✓ Environment variables documented
@@ -17,7 +18,7 @@
 ### Gaps Identified
 
 | Gap | Current State | Impact | Priority |
-|-----|---------------|--------|----------|
+| ----- | --------------- | -------- | ---------- |
 | **Workbench Tools** | Mentioned in README, no setup guide | Users unclear on tool setup/config | High |
 | **Video Handling** | Documented post-implementation | Would help if explained pre-deployment | High |
 | **Testing Guide** | Test cases exist, no centralized guide | Hard to find, no CI/CD integration | Medium |
@@ -33,7 +34,8 @@
 ## Proposed Documentation Structure
 
 ### Current Structure
-```
+
+```text
 docs/
 ├── architecture/         (How it works)
 ├── configuration/        (Setup & customization)
@@ -45,7 +47,8 @@ docs/
 ```
 
 ### Proposed Enhanced Structure
-```
+
+```text
 docs/
 ├── architecture/         (How it works)
 │   ├── overview.md
@@ -112,10 +115,12 @@ docs/
 ### 1. Workbench Tools Documentation (HIGH)
 
 **Current Gap:**
+
 - Users know Picard & TMM exist but lack setup/config guidance
 - No comparison of manual vs automated workflows
 
 **Solution:**
+
 - Create comprehensive [docs/workbench/tools.md](../workbench/tools.md) ✓ **DONE**
 - Add [docs/workbench/audio-workflow.md](NEW):
   - Picard step-by-step guide
@@ -128,6 +133,7 @@ docs/
   - NFO format explanations
 
 **Benefit:**
+
 - Users confident in manual curation process
 - Reduced support burden for setup questions
 
@@ -136,6 +142,7 @@ docs/
 ### 2. Centralized Troubleshooting Index (HIGH)
 
 **Current Gap:**
+
 - Troubleshooting steps scattered across multiple files
 - No quick reference guide
 - Hard to search systematically
@@ -175,6 +182,7 @@ Create [docs/troubleshooting/index.md](NEW):
 ```
 
 **Benefit:**
+
 - Faster problem resolution
 - Better user self-service
 - Reduced support requests
@@ -184,15 +192,18 @@ Create [docs/troubleshooting/index.md](NEW):
 ### 3. Video Handling Architecture (HIGH)
 
 **Current Gap:**
+
 - Video handling improvements documented post-implementation
 - New users don't understand folder hierarchy preservation upfront
 
 **Solution:**
 Update [docs/architecture/video-handling.md](../architecture/video-handling.md) ✓ **DONE**
+
 - Already created with comprehensive workflow
 - Reference from [setup/quickstart.md](../setup/quickstart.md)
 
 **Benefit:**
+
 - Users understand complete video workflow before deployment
 - Clearer mental model of pipeline
 
@@ -201,6 +212,7 @@ Update [docs/architecture/video-handling.md](../architecture/video-handling.md) 
 ### 4. Common Workflows Guide (MEDIUM)
 
 **Current Gap:**
+
 - No documented best practices
 - Users don't know optimal configurations for different scenarios
 
@@ -231,6 +243,7 @@ Create [docs/customization/workflows.md](NEW) - Already exists, update with:
 ```
 
 **Benefit:**
+
 - Users make informed configuration choices
 - Reduced experimentation/trial-and-error
 
@@ -239,6 +252,7 @@ Create [docs/customization/workflows.md](NEW) - Already exists, update with:
 ### 5. FAQ / Common Questions (MEDIUM)
 
 **Current Gap:**
+
 - Support questions answered ad-hoc, not documented
 - Same questions likely asked repeatedly
 
@@ -275,6 +289,7 @@ Create [docs/troubleshooting/faq.md](NEW):
 ```
 
 **Benefit:**
+
 - Faster support responses (link to FAQ)
 - Better user self-service
 - Identify common friction points
@@ -286,6 +301,7 @@ Create [docs/troubleshooting/faq.md](NEW):
 ### 6. Architecture Diagrams & Visualizations (MEDIUM)
 
 **Current Gap:**
+
 - Text-based descriptions harder to visualize
 - Complex data flows benefit from diagrams
 
@@ -312,6 +328,7 @@ graph TD
 ```
 
 **Benefit:**
+
 - Clearer understanding of architecture
 - Better onboarding for visual learners
 - Helpful for contributor discussions
@@ -321,6 +338,7 @@ graph TD
 ### 7. Contributing Guide (MEDIUM)
 
 **Current Gap:**
+
 - No clear guidance for contributors
 - Unclear how to extend/modify pipeline
 
@@ -334,6 +352,7 @@ Create [docs/contributing/](NEW) directory:
 - **documentation.md:** Doc standards, style guide
 
 **Benefit:**
+
 - Lower barrier for contributors
 - More consistent pull requests
 - Clearer project vision
@@ -343,6 +362,7 @@ Create [docs/contributing/](NEW) directory:
 ### 8. Glossary (LOW)
 
 **Current Gap:**
+
 - Terminology inconsistent across docs
 - Abbreviations (TMM, NFO, Beets) not explained
 
@@ -372,6 +392,7 @@ low-confidence to manual staging.
 ```
 
 **Benefit:**
+
 - Consistent terminology
 - New users understand jargon
 - Reduced confusion in discussions
@@ -423,6 +444,7 @@ Create [docs/contributing/documentation.md](NEW):
 **Current:** No systematic feedback collection
 
 **Proposal:**
+
 1. Add "Was this helpful?" button to docs (via MkDocs plugins)
 2. Link GitHub issues for documentation improvements
 3. Monthly documentation review based on support tickets
@@ -432,6 +454,7 @@ Create [docs/contributing/documentation.md](NEW):
 Create [docs/setup/onboarding-checklist.md](NEW):
 
 For new users to verify complete setup:
+
 - [ ] `.env` configured correctly
 - [ ] `rclone.conf` created with credentials
 - [ ] NAS mount tested and working
@@ -470,6 +493,7 @@ docker-compose up -d
 ```
 
 ### Running Tests
+
 ```bash
 # Run sifter tests
 docker-compose exec sifter pytest
@@ -479,28 +503,31 @@ docker-compose exec sifter pytest
 ```
 
 ### Code Standards
+
 - Bash: ShellCheck compliance
 - Documentation: Markdown validation
 - Docker: Security scanning
-```
 
 ---
 
 ## Implementation Roadmap
 
 ### Phase 1: High-Priority (Immediate)
+
 - ✓ Workbench tools guide ([docs/workbench/tools.md](../workbench/tools.md)) - **DONE**
 - ✓ Video handling architecture ([docs/architecture/video-handling.md](../architecture/video-handling.md)) - **DONE**
 - [ ] Centralized troubleshooting index
 - [ ] FAQ document
 
 ### Phase 2: Medium-Priority (Next Quarter)
+
 - [ ] Audio handling architecture document
 - [ ] Common workflows guide (update existing)
 - [ ] Architecture diagrams (Mermaid)
 - [ ] TMM integration roadmap - ✓ **DONE**
 
 ### Phase 3: Low-Priority (Later)
+
 - [ ] Contributing guidelines
 - [ ] Glossary
 - [ ] Development environment setup
@@ -511,12 +538,14 @@ docker-compose exec sifter pytest
 ## Success Metrics
 
 ### User Documentation
+
 - ✓ New users complete setup in <1 hour
 - ✓ 80%+ of support questions answered by existing docs
 - ✓ Doc site average read time > 2 minutes (engagement)
 - ✓ <5% of issues are "how do I configure X?"
 
 ### Contributor Documentation
+
 - ✓ New contributors understand architecture in <2 hours
 - ✓ Pull requests follow code standards
 - ✓ <3 rounds of feedback needed per PR
@@ -527,15 +556,18 @@ docker-compose exec sifter pytest
 ## References
 
 ### Documentation Tools
-- **MkDocs:** https://www.mkdocs.org/
-- **Mermaid Diagrams:** https://mermaid.js.org/
-- **Material for MkDocs:** https://squidfunk.github.io/mkdocs-material/
+
+- **MkDocs:** <https://www.mkdocs.org/>
+- **Mermaid Diagrams:** <https://mermaid.js.org/>
+- **Material for MkDocs:** <https://squidfunk.github.io/mkdocs-material/>
 
 ### Best Practices
-- **Google Tech Writing:** https://developers.google.com/tech-writing
-- **Diataxis Framework:** https://diataxis.fr/
+
+- **Google Tech Writing:** <https://developers.google.com/tech-writing>
+- **Diataxis Framework:** <https://diataxis.fr/>
 
 ### Related Documentation
+
 - [Current README](../../README.md)
 - [Setup Guide](../setup/quickstart.md)
 - [Workbench Tools](../workbench/tools.md) - **NEW**

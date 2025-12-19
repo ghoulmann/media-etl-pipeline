@@ -1,0 +1,72 @@
+# Rclone Configuration Example
+# This file contains authentication details for your remote storage
+# 
+# IMPORTANT: Never commit rclone.conf (with real credentials) to git
+# 1. Copy this file to rclone.conf
+# 2. Add your actual credentials
+# 3. .gitignore will prevent accidental upload
+
+# ============================================================================
+# NAS via SFTP (Synology, QNAP, custom NAS)
+# ============================================================================
+# Documentation: https://rclone.org/sftp/
+# Use SFTP for secure remote file access over SSH. Ideal for NAS devices
+# like Synology, QNAP, or custom Linux servers.
+#
+[NAS_Music]
+type = sftp
+host = 192.168.x.x             # Your NAS IP address (e.g., 192.168.1.100)
+user = YOUR_NAS_USERNAME       # Your NAS login username
+pass = <encrypted>             # Run: rclone obscure YOUR_PASSWORD to encrypt
+port = 22                       # SSH port (default 22, some NAS use custom ports)
+path = /path/to/music/folder   # Remote path on NAS (e.g., /volume1/media/music)
+
+# ============================================================================
+# Alternative: SMB/CIFS (Windows/Samba shares)
+# ============================================================================
+# Documentation: https://rclone.org/smb/
+# Use SMB for Windows shares, Samba on Linux, or network-attached storage
+# that supports Windows file sharing protocol.
+#
+# [NAS_Music]
+# type = smb
+# host = 192.168.x.x
+# user = YOUR_USERNAME
+# pass = <encrypted>
+# path = /share_name/media/music
+
+# ============================================================================
+# Alternative: Google Drive
+# ============================================================================
+# Documentation: https://rclone.org/drive/
+# Use Google Drive for cloud-based storage. Requires OAuth2 authentication
+# and will prompt for credentials on first use.
+#
+# Setup: https://rclone.org/drive/#getting-your-own-client-id
+#
+# [NAS_Music]
+# type = drive
+# client_id = YOUR_OAUTH_CLIENT_ID          # From Google Cloud Console
+# client_secret = YOUR_OAUTH_CLIENT_SECRET  # From Google Cloud Console
+# token = {"access_token":"...","token_type":"Bearer",...}  # Auto-generated on first auth
+# root_folder_id = FOLDER_ID                # (Optional) Specific Drive folder
+
+# ============================================================================
+# Other Supported Remotes
+# ============================================================================
+# Additional storage options: https://rclone.org/overview/
+# - AWS S3: https://rclone.org/s3/
+# - Azure Blob Storage: https://rclone.org/azureblob/
+# - Dropbox: https://rclone.org/dropbox/
+# - OneDrive: https://rclone.org/onedrive/
+# - B2 (Backblaze): https://rclone.org/b2/
+# - FTP/FTPS: https://rclone.org/ftp/
+
+# ============================================================================
+# SETUP INSTRUCTIONS
+# ============================================================================
+# 1. Uncomment the section matching your storage type
+# 2. Fill in your credentials (see URLs above for your remote type)
+# 3. For passwords: rclone obscure YOUR_PASSWORD
+# 4. Test: docker-compose exec rclone-sync rclone lsd NAS_Music:
+# 5. View available remotes: rclone listremotes

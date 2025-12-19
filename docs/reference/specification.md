@@ -69,7 +69,7 @@ graph LR
 
 ### Confidence Scoring (Beets)
 
-```
+```python
 Score = (metadata_match × 0.4) + (fingerprint_match × 0.4) + (release_info_match × 0.2)
 Result: 0.0 to 1.0
 Decision: Score ≥ BEETS_CONFIDENCE ? "Auto-move" : "Manual review"
@@ -77,7 +77,7 @@ Decision: Score ≥ BEETS_CONFIDENCE ? "Auto-move" : "Manual review"
 
 ### Safe Sync (Rclone)
 
-```
+```text
 File age check:
   IF file_mtime + MIN_AGE ≤ now:
     MOVE to NAS
@@ -88,7 +88,7 @@ File age check:
 
 ## Storage Architecture
 
-```
+```text
 DATA_DIR (staging drive, ~5TB)
 ├── downloads/
 │   ├── incomplete/  (active downloads)

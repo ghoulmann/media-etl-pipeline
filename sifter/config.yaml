@@ -1,0 +1,15 @@
+directory: /mnt/nas/music
+library: /manual_staging/beets_library.db  # ✅ Correct (mounted volume)
+import:
+    move: yes
+    write: yes
+    autotag: yes
+    quiet_fallback: skip
+    incremental: yes
+    timid: no  # Add: Disable conservative auto-import
+match:
+    strong_rec_only: yes
+    max_matches: 10  # Add: Limit matches to improve performance
+paths:
+    default: $albumartist/$album%aunique{}/$track $title
+    unmatched: /manual_staging/audio_picard/

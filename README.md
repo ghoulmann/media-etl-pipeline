@@ -65,23 +65,23 @@ The **Syncer** runs a CRON job (default: 3:00 AM daily). It uses a `--min-age 15
 ## 📦 Setup & Installation
 
 1. **Clone the Repo:**
+
 ```bash
 git clone https://github.com/YOUR_USERNAME/media-etl.git
 cd media-etl
 
 ```
 
-
-2. **Configure:** `cp .env.example .env`
+1. **Configure:** `cp .env.example .env`
 Update `.env` to match your local staging drive paths and NAS mount points.
-3. **Deploy:**
+2. **Deploy:**
+
 ```bash
 docker compose up -d
 
 ```
 
-
-4. **Gateway:** Log into the Proxy Gateway (**Port 81**) to set up your domain or internal access rules.
+1. **Gateway:** Log into the Proxy Gateway (**Port 81**) to set up your domain or internal access rules.
 
 ---
 
@@ -89,43 +89,43 @@ docker compose up -d
 
 **When to Consult setup.md**
 
-- **Before first deploy:** Follow [setup.md](setup.md) for prerequisites, copying `.env.example` to `.env`, and creating `rclone/rclone.conf` — these steps are required prior to `docker compose up -d`.
-- **After deploy:** Use the web UIs (slskd, Nginx Proxy Manager, Portainer) for UI-driven configuration described in [setup.md](setup.md).
+* **Before first deploy:** Follow [setup.md](setup.md) for prerequisites, copying `.env.example` to `.env`, and creating `rclone/rclone.conf` — these steps are required prior to `docker compose up -d`.
+* **After deploy:** Use the web UIs (slskd, Nginx Proxy Manager, Portainer) for UI-driven configuration described in [setup.md](setup.md).
 
 **Build & Download (Images)**
 
-- **Pull from registry:** If you host images on Docker Hub/GHCR, run `docker compose pull` or `docker pull <registry>/<image>:<tag>` before starting the stack.
-- **Build locally:** To build a service image locally (example: `sifter`):
+* **Pull from registry:** If you host images on Docker Hub/GHCR, run `docker compose pull` or `docker pull <registry>/<image>:<tag>` before starting the stack.
+* **Build locally:** To build a service image locally (example: `sifter`):
 
 ```bash
 docker build -t <yourhubuser>/media-etl/sifter:latest ./sifter
 docker push <yourhubuser>/media-etl/sifter:latest
 ```
 
-- **Notes:** Ensure `.env` is set (e.g. `GITHUB_USERNAME`) or update `docker-compose.yml` image references to point to your registry/tag.
+* **Notes:** Ensure `.env` is set (e.g. `GITHUB_USERNAME`) or update `docker-compose.yml` image references to point to your registry/tag.
 
 **Portainer: Manage & Deploy**
 
-- **Access:** Open `http://<host>:9443` to complete Portainer's first-time setup.
-- **Deploy Stack:** Use Portainer → Stacks → "Add stack" → paste `docker-compose.yml` contents and deploy to manage the stack from the UI.
-- **Operations:** Use Portainer to view container details, restart services, and attach consoles for troubleshooting.
+* **Access:** Open `http://<host>:9443` to complete Portainer's first-time setup.
+* **Deploy Stack:** Use Portainer → Stacks → "Add stack" → paste `docker-compose.yml` contents and deploy to manage the stack from the UI.
+* **Operations:** Use Portainer to view container details, restart services, and attach consoles for troubleshooting.
 
 **Nginx Proxy Manager: Entrypoint & Landing Page**
 
-- **Architecture:** `docker-compose.yml` includes `jc21/nginx-proxy-manager` (container `media-gateway`) on the `proxy-tier` network, exposing ports `80`, `81`, and `443` on the host. All internal services (`slskd`, `dozzle`, `portainer`, `landing`) connect to this network with no exposed host ports — Nginx Proxy Manager is the single entrypoint for web access (see [docker-compose.yml](docker-compose.yml)).
-- **Landing page included:** A lightweight `landing` service (nginx:alpine) is included, serving a simple dashboard at `landing:80` with links to slskd, dozzle, and portainer. Configure it as a Proxy Host in NPM to access via your domain root (see [setup.md](setup.md) for post-deploy steps).
-- **HTTP by default:** Out of the box, all services run over HTTP (no TLS). For optional HTTPS/SSL:
-  - Use NPM's UI to configure Let's Encrypt certificates (optional, after deployment).
-  - Or manually add certificates if using a custom domain.
-  - **Note:** TLS is NOT required for internal/LAN deployments.
-- **Admin access:** Login to NPM admin UI at `http://<host>:81` using default credentials (then change immediately):
-  - Username: `admin@example.com`
-  - Password: `changeme`
-  - **Security:** Restrict NPM admin UI (port 81) to localhost or use firewall rules if exposed to untrusted networks.
-- **Recommended setup (see [setup.md](setup.md) for detailed steps):**
-  - Create a Proxy Host for each service using hostname-based routing (e.g., `slskd.example.local` → `slskd:5030`).
-  - Add a Proxy Host for your domain root pointing to the `landing:80` container for a cohesive dashboard.
-  - Use strong admin credentials; disable the default credentials immediately after first login.
+* **Architecture:** `docker-compose.yml` includes `jc21/nginx-proxy-manager` (container `media-gateway`) on the `proxy-tier` network, exposing ports `80`, `81`, and `443` on the host. All internal services (`slskd`, `dozzle`, `portainer`, `landing`) connect to this network with no exposed host ports — Nginx Proxy Manager is the single entrypoint for web access (see [docker-compose.yml](docker-compose.yml)).
+* **Landing page included:** A lightweight `landing` service (nginx:alpine) is included, serving a simple dashboard at `landing:80` with links to slskd, dozzle, and portainer. Configure it as a Proxy Host in NPM to access via your domain root (see [setup.md](setup.md) for post-deploy steps).
+* **HTTP by default:** Out of the box, all services run over HTTP (no TLS). For optional HTTPS/SSL:
+  * Use NPM's UI to configure Let's Encrypt certificates (optional, after deployment).
+  * Or manually add certificates if using a custom domain.
+  * **Note:** TLS is NOT required for internal/LAN deployments.
+* **Admin access:** Login to NPM admin UI at `http://<host>:81` using default credentials (then change immediately):
+  * Username: `admin@example.com`
+  * Password: `changeme`
+  * **Security:** Restrict NPM admin UI (port 81) to localhost or use firewall rules if exposed to untrusted networks.
+* **Recommended setup (see [setup.md](setup.md) for detailed steps):**
+  * Create a Proxy Host for each service using hostname-based routing (e.g., `slskd.example.local` → `slskd:5030`).
+  * Add a Proxy Host for your domain root pointing to the `landing:80` container for a cohesive dashboard.
+  * Use strong admin credentials; disable the default credentials immediately after first login.
 
 This repository is **Cloud-Native** ready:
 
@@ -145,13 +145,12 @@ To adjust the "strictness" of the automation, edit `sifter/config.yaml`:
 
 ## 📚 Documentation
 
-- **[Quick Start](docs/setup/quickstart.md)** — Get running in 5 minutes
-- **[Architecture](docs/architecture/overview.md)** — Understand how the pipeline works
-- **[Troubleshooting](docs/troubleshooting/common-issues.md)** — Fix common problems
-- **[Configuration](docs/configuration/env-vars.md)** — Detailed settings reference
-- **Full docs:** [docs/](docs/) folder
+* **[Quick Start](docs/setup/quickstart.md)** — Get running in 5 minutes
+* **[Architecture](docs/architecture/overview.md)** — Understand how the pipeline works
+* **[Troubleshooting](docs/troubleshooting/common-issues.md)** — Fix common problems
+* **[Configuration](docs/configuration/env-vars.md)** — Detailed settings reference
+* **Full docs:** [docs/](docs/) folder
 
 ## 🤝 Contributing
 
 Found a way to automate ebook or photo sorting? Open a PR! We love expanding the Sifter logic to handle new media types.
-

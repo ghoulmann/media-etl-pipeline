@@ -9,26 +9,31 @@ The Sifter container has been enhanced to close critical gaps in video file hand
 ## Key Improvements
 
 ### 1. **Folder Hierarchy Preservation** ✓
+
 - **Before:** Individual video files moved, companion files left behind
 - **After:** Entire parent folder moved with all contents intact
 - **Impact:** TV show structures (Show/Season/Episode) are preserved; companion metadata moves with video
 
 ### 2. **Companion File Inclusion** ✓
+
 - **Before:** Manual work needed to locate .nfo, .srt, .jpg, .png files
 - **After:** All files in the folder move together automatically
 - **Impact:** tinyMediaManager gets complete content; no need to reference original download folder
 
 ### 3. **Whitelisted Extensions** ✓
+
 - **Before:** All files processed without validation
 - **After:** Only whitelisted extensions (audio/video) are processed; others skipped
 - **Impact:** Defense-in-depth filtering beyond slskd's safety; clear audit trail
 
 ### 4. **Mixed Audio/Video Handling** ✓
+
 - **Before:** Audio files in same folder as video could be processed separately
 - **After:** Video detection takes precedence; audio files in moved folders skipped
 - **Impact:** Prevents duplicate processing; maintains folder integrity
 
 ### 5. **Enhanced Logging** ✓
+
 - **Before:** Minimal logging; hard to debug issues
 - **After:** Detailed startup config, visual indicators (→, ✓, ✗, ⊘), contextual messages
 - **Impact:** Better visibility; easier troubleshooting and verification
@@ -38,7 +43,8 @@ The Sifter container has been enhanced to close critical gaps in video file hand
 ## File Structure Example
 
 ### Before
-```
+
+```text
 /watch/My.Show.S01E01/
 ├── My.Show.S01E01.mkv
 ├── My.Show.S01E01.nfo    ← LEFT BEHIND
@@ -50,7 +56,8 @@ The Sifter container has been enhanced to close critical gaps in video file hand
 ```
 
 ### After
-```
+
+```text
 /watch/My.Show.S01E01/     ← Empty after processing
 
 /manual_staging/video_staging/My.Show.S01E01/
@@ -84,7 +91,7 @@ volumes:
 
 ## Log Output Example
 
-```
+```yml
 [2024-12-19 14:22:15] ===============================================
 [2024-12-19 14:22:15] Sifter started, monitoring /watch
 [2024-12-19 14:22:15] Processing slskd downloads from: /watch
@@ -105,7 +112,7 @@ volumes:
 
 ### Current Data Flow
 
-```
+```text
 slskd (/downloads/complete)
     ↓
 Sifter (inotify detection)
@@ -133,13 +140,17 @@ Syncer (rclone to NAS)
 ## Compatibility Notes
 
 ### Docker Compose Changes
+
 **None required.** Implementation uses existing volume mounts and configuration.
 
 ### Beets Configuration
+
 **No changes needed.** Beets continues to handle audio via Confidence Gate in [sifter/config.yaml](../sifter/config.yaml).
 
 ### tinyMediaManager Setup
+
 **Recommended:** Point TMM to `/manual_staging/video_staging/` to access:
+
 - Complete folder structures (TV show hierarchies preserved)
 - All companion files (metadata, subtitles, artwork)
 - No need to reference original download folder
@@ -149,12 +160,14 @@ Syncer (rclone to NAS)
 ## Testing Quick Start
 
 ### Verify Whitelisting
+
 ```bash
 # Check logs show which extensions are allowed
 docker-compose logs sifter | grep "Allowed"
 ```
 
 ### Test Video File Processing
+
 ```bash
 # Create test video
 mkdir -p /path/to/DATA_DIR/downloads/complete/Test.Video
@@ -167,6 +180,7 @@ ls -la /path/to/DATA_DIR/manual_staging/video_staging/Test.Video/
 ```
 
 ### Test Mixed Content
+
 ```bash
 # Create mixed folder
 mkdir -p /path/to/DATA_DIR/downloads/complete/Mixed
@@ -184,26 +198,35 @@ docker-compose logs sifter | tail -20
 ## Troubleshooting
 
 ### Companion Files Missing?
+
 **Check:** Are all files in source folder before close_write event fires?
+
 - Some download managers may write files sequentially
 - Solution: Ensure all files are written before Sifter event triggers
 - Configure slskd to write complete to folder before notifying
 
 ### Folders Not Moving?
+
 **Check logs:**
+
 ```bash
 docker-compose logs sifter | grep "Failed"
 ```
+
 **Common causes:**
+
 - Permission denied (check folder ownership)
 - Destination already exists (check /manual_staging/video_staging/)
 - Disk space full
 
 ### Audio Files Being Processed Twice?
+
 **Check logs for timing:**
+
 ```bash
 docker-compose logs sifter | grep -A2 -B2 "audio"
 ```
+
 **Expected behavior:** If video detected first, audio skipped with message "Skipping audio file (folder already moved to video staging)"
 
 ---
@@ -232,11 +255,13 @@ New and updated documentation:
 ## Next Steps (Optional)
 
 ### Short-term
+
 - Test with various video formats and folder structures
 - Monitor logs for any edge cases
 - Verify folder structure and companion files intact in `/manual_staging/video_staging`
 
 ### Long-term
+
 - Make extension whitelist configurable via `.env`
 - Add metrics/monitoring for processing statistics
 - Integrate tinyMediaManager into stack as containerized service
@@ -246,6 +271,7 @@ New and updated documentation:
 ## Questions?
 
 For detailed information, see:
+
 - **Video handling details:** [docs/architecture/video-handling.md](../docs/architecture/video-handling.md)
 - **Implementation notes:** [docs/reference/sifter-improvements.md](../docs/reference/sifter-improvements.md)
 - **Architecture overview:** [docs/architecture/overview.md](../docs/architecture/overview.md)

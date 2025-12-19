@@ -111,6 +111,7 @@ tinyMediaManager.sh -export
 ```
 
 Create a wrapper script that:
+
 1. Monitors `/watch` for new files
 2. Triggers TMM scan/match operations
 3. Handles failures (retry logic, confidence thresholds)
@@ -147,7 +148,8 @@ tmm:
 ```
 
 Cron schedule (default: every 6 hours):
-```
+
+```text
 OFELIA_SCHEDULE_TMM_SCAN="0 */6 * * *"      # Scan for new files
 OFELIA_SCHEDULE_TMM_RENAME="30 */6 * * *"   # Organize after scan
 ```
@@ -282,7 +284,7 @@ flowchart TD
 ### Benefits
 
 | Aspect | Benefit |
-|--------|---------|
+| -------- | --------- |
 | **Automation** | No manual TMM intervention needed for confident matches |
 | **Speed** | Videos processed within 6 hours, not waiting for user |
 | **Reliability** | Consistent metadata matching (no human variation) |
@@ -293,7 +295,7 @@ flowchart TD
 ### Trade-Offs
 
 | Trade-Off | Mitigation |
-|-----------|-----------|
+| ----------- | ----------- |
 | **Headless Complexity** | TMM CLI automation requires custom wrapper script |
 | **Confidence Threshold** | May need tuning per library; fallback to review queue |
 | **Resource Usage** | TMM container adds memory/CPU overhead |
@@ -316,24 +318,28 @@ gantt
 ```
 
 ### Phase 1: POC (2-3 weeks)
+
 - Research TMM headless capabilities
 - Create basic Dockerfile
 - Test CLI automation on sample data
 - Document findings
 
 ### Phase 2: Implementation (4-6 weeks)
+
 - Build automation wrapper scripts
 - Integrate into docker-compose.yml
 - Add Ofelia scheduling
 - Extensive testing with real video library
 
 ### Phase 3: Refinement (2-4 weeks)
+
 - Tune confidence thresholds
 - Implement fallback/review queue
 - Add error recovery logic
 - Create operational documentation
 
 ### Phase 4: Release (1-2 weeks)
+
 - Integration tests in CI/CD
 - User documentation
 - Migration guide (opt-in feature)
@@ -345,32 +351,40 @@ gantt
 ## Risks & Mitigations
 
 ### Risk 1: TMM API/CLI Instability
+
 **Impact:** Automation breaks when TMM updates  
 **Mitigation:**
+
 - Pin TMM version in Dockerfile
 - Implement robust error handling and retries
 - Maintain manual fallback workflow
 - Monitor TMM release notes for breaking changes
 
 ### Risk 2: Poor Metadata Matching
+
 **Impact:** Files organized incorrectly  
 **Mitigation:**
+
 - Implement strict confidence thresholds
 - Route uncertain matches to review queue
 - Add manual curation option for low-confidence files
 - Allow per-file confidence override in config
 
 ### Risk 3: Processing Bottleneck
+
 **Impact:** Large video batches exceed TMM capacity  
 **Mitigation:**
+
 - Add queue management (batch limits)
 - Implement rate limiting for metadata API calls
 - Monitor container performance
 - Scale horizontally if needed (future)
 
 ### Risk 4: Dependency on External APIs
+
 **Impact:** TMDB/TVDB API downtime breaks processing  
 **Mitigation:**
+
 - Implement retry logic with exponential backoff
 - Cache previously matched metadata
 - Allow offline mode with local database
@@ -424,6 +438,7 @@ gantt
 ### When to Implement
 
 Implement TMM integration when:
+
 - ✓ Users report video curation is bottleneck
 - ✓ Enough demand to justify development effort
 - ✓ TMM community provides stable headless APIs
@@ -432,6 +447,7 @@ Implement TMM integration when:
 ### When to Skip
 
 Skip if:
+
 - ✗ Users prefer manual control over automation
 - ✗ TMM updates frequently (unstable API)
 - ✗ Most videos require confidence < 80%
@@ -442,18 +458,21 @@ Skip if:
 ## Success Criteria
 
 ### Phase 2 Success
+
 - ✓ TMM container runs stable for 72+ hours
 - ✓ Auto-scans detect 100% of new videos
 - ✓ Metadata matching rate ≥85%
 - ✓ No manual intervention for confident matches
 
 ### Phase 3 Success
+
 - ✓ Fallback queue working for low-confidence files
 - ✓ Error recovery prevents pipeline hangs
 - ✓ Logs provide clear audit trail
 - ✓ Documentation complete and tested
 
 ### Full Release Success
+
 - ✓ Optional feature (backward compatible)
 - ✓ User can enable/disable via `.env`
 - ✓ Performance overhead <5% CPU, <200MB RAM
@@ -464,16 +483,19 @@ Skip if:
 ## Related Issues & Dependencies
 
 ### Related Improvements
+
 - Sifter enhancements (folder hierarchy) - ✓ **COMPLETED**
 - Video metadata preservation - ✓ **COMPLETED**
 - Ofelia scheduler integration - ✓ **IN USE**
 
 ### Dependencies
+
 - Docker Compose v1.29+ (for service dependencies)
 - Ofelia scheduler (already in stack)
 - TMDB/TVDB API access (requires account)
 
 ### Conflicts
+
 - **Manual TMM workflow:** Both can coexist; users can choose
 - **Other metadata tools:** Could integrate similar pattern (Picard, MediaElch)
 
@@ -481,12 +503,12 @@ Skip if:
 
 ## References
 
-- **TMM Official:** https://www.tinymediamanager.org/
-- **TMM GitHub:** https://github.com/tinyMediaManager/tinyMediaManager
-- **TMM CLI Docs:** https://www.tinymediamanager.org/help/cli-usage
-- **TMDB API:** https://www.themoviedb.org/settings/api
-- **TVDB API:** https://thetvdb.com/api-information
-- **Ofelia Docs:** https://github.com/mcuadros/ofelia
+- **TMM Official:** <https://www.tinymediamanager.org/>
+- **TMM GitHub:** <https://github.com/tinyMediaManager/tinyMediaManager>
+- **TMM CLI Docs:** <https://www.tinymediamanager.org/help/cli-usage>
+- **TMDB API:** <https://www.themoviedb.org/settings/api>
+- **TVDB API:** <https://thetvdb.com/api-information>
+- **Ofelia Docs:** <https://github.com/mcuadros/ofelia>
 - **Current Workbench Guide:** [docs/workbench/tools.md](../workbench/tools.md)
 
 ---

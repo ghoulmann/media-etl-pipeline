@@ -9,13 +9,14 @@ The **Workbench** stage uses industry-standard, open-source tools for manual cur
 ### The Workbench Pipeline
 
 Files reach the Workbench when:
+
 - **Audio files:** Beets confidence score falls below the configured threshold
 - **Video files:** All videos (regardless of confidence) for metadata scraping and organization
 
 ### Tool Selection by Media Type
 
 | Media Type | Primary Tool | Purpose | License | Setup |
-|------------|--------------|---------|---------|-------|
+| ------------ | -------------- | --------- | --------- | ------- |
 | **Audio** | MusicBrainz Picard | Metadata lookup & tagging | Open Source | Host machine |
 | **Video** | tinyMediaManager | Metadata scraping & organization | Freemium (OSS) | Host machine |
 
@@ -45,6 +46,7 @@ Files reach the Workbench when:
 **Input:** `/manual_staging/audio_picard/` (low-confidence Beets matches)
 
 **Steps:**
+
 1. Open Picard on host machine
 2. Drag folder(s) from `/manual_staging/audio_picard/` to Picard
 3. Click **Lookup** (MusicBrainz online search) or **Scan** (use AcoustID fingerprinting)
@@ -58,11 +60,13 @@ Files reach the Workbench when:
 ### Installation
 
 **Linux:**
+
 ```bash
 sudo apt install picard
 ```
 
 **macOS:**
+
 ```bash
 brew install picard
 ```
@@ -76,6 +80,7 @@ Community Docker images available, though not officially maintained. For host-ba
 ### Configuration for Media-ETL
 
 **Key Settings:**
+
 1. **Options → Metadata:**
    - Enable "Use track relationships" (for better metadata)
    - Enable "Preserve existing tags" (optional, if re-processing)
@@ -91,7 +96,7 @@ Community Docker images available, though not officially maintained. For host-ba
 ### Alternatives to Picard
 
 | Tool | Type | License | Pros | Cons |
-|------|------|---------|------|------|
+| ------ | ------ | --------- | ------ | ------ |
 | **MusicBrainz Picard** | Tagger | OSS | Best fingerprinting; official MusicBrainz; batch processing | Requires MusicBrainz account for fingerprinting |
 | **beets** | CLI Tagger | OSS | Scriptable; already in pipeline | Less interactive; no GUI |
 | **TagLib** | Library | OSS | Fast; multi-format | Requires coding; no UI |
@@ -127,6 +132,7 @@ Community Docker images available, though not officially maintained. For host-ba
 **Input:** `/manual_staging/video_staging/` (all video files with companion files intact)
 
 **Steps:**
+
 1. Open tinyMediaManager on host machine
 2. Add `/manual_staging/video_staging/` as a data source
 3. Let TMM scan for new/unmatched files
@@ -143,6 +149,7 @@ Community Docker images available, though not officially maintained. For host-ba
 ### Installation
 
 **Linux (Debian/Ubuntu):**
+
 ```bash
 wget https://www.tinymediamanager.org/download/tmm_linux-amd64.tar.gz
 tar -xzf tmm_linux-amd64.tar.gz
@@ -162,6 +169,7 @@ Community Docker images available (not officially maintained). Direct installati
 ### Open Source vs Premium License
 
 #### Open Source (Free)
+
 ✓ Metadata scraping from TMDB, TVDB, IMDB
 ✓ Poster/artwork downloads
 ✓ File renaming and organization
@@ -171,6 +179,7 @@ Community Docker images available (not officially maintained). Direct installati
 ✓ Export functionality
 
 #### Premium Features ($19.99/year)
+
 ✓ Priority support
 ✓ Advanced filtering and search
 ✓ Offline metadata database (pre-downloaded)
@@ -182,6 +191,7 @@ Community Docker images available (not officially maintained). Direct installati
 ### Configuration for Media-ETL
 
 **Key Settings:**
+
 1. **Data Source:**
    - Add: `/manual_staging/video_staging`
    - Enable automatic folder monitoring
@@ -207,7 +217,7 @@ Community Docker images available (not officially maintained). Direct installati
 ### Alternatives to TMM
 
 | Tool | Type | License | Pros | Cons |
-|------|------|---------|------|------|
+| ------ | ------ | --------- | ------ | ------ |
 | **tinyMediaManager** | Manager | OSS | Batch processing; multi-source metadata; NFO generation | UI not as polished; slower on large libraries |
 | **Kodi** | Media Center | OSS | Excellent playback; metadata scraping; library management | Primarily playback-focused; less batch processing |
 | **FileBot** | Renamer | Freeware (premium available) | Excellent file renaming; SceneAccess matching | Limited metadata scraping; requires scripting |
@@ -222,7 +232,7 @@ Community Docker images available (not officially maintained). Direct installati
 
 ### Folder Structure for Workbench Tools
 
-```
+```text
 /manual_staging/
 ├── audio_picard/              ← Picard reads from here
 │   ├── Song1/
@@ -266,7 +276,7 @@ Community Docker images available (not officially maintained). Direct installati
 
 ### Audio Workflow (Picard)
 
-```
+```text
 Beets confidence < threshold
          ↓
 File → /manual_staging/audio_picard/
@@ -282,7 +292,7 @@ Syncer: rclone move to NAS music library
 
 ### Video Workflow (TMM)
 
-```
+```text
 All video files
          ↓
 Sifter moves folder → /manual_staging/video_staging/
@@ -303,30 +313,36 @@ Syncer: rclone move to NAS media library
 ### Picard
 
 **Fingerprinting not working?**
+
 - Requires AcoustID account (free): https://acoustid.org/
 - Ensure network connectivity for MusicBrainz lookup
 
 **Tags not writing?**
+
 - Verify file format support (MP3, FLAC, OGG, M4A)
 - Check file permissions in `/manual_staging/audio_picard/`
 
 **Files not appearing in Outbox?**
+
 - Verify Outbox path configured correctly
 - Check "Save to Outbox" checkbox in Options
 
 ### TMM
 
 **Metadata not matching?**
+
 - Check metadata provider settings (TMDB, TVDB, IMDB)
 - Try manual search if auto-match fails
 - Verify file naming helps matching (e.g., `Show.Name.S01E01.mkv`)
 
 **Files not organizing correctly?**
+
 - Review file naming pattern in TMM settings
 - Test on small batch before processing large library
 - Check folder permissions in `/manual_staging/video_staging/`
 
 **NFO files missing?**
+
 - Enable NFO export in TMM settings
 - Verify export path is `/manual_staging/ready_to_upload`
 - Check "Create NFO" option in TMM preferences
@@ -340,4 +356,3 @@ Syncer: rclone move to NAS media library
 - **TMDB:** https://www.themoviedb.org/
 - **TVDB:** https://www.thetvdb.com/
 - **AcoustID:** https://acoustid.org/
-
