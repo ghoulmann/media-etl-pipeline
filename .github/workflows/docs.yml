@@ -28,21 +28,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install mkdocs mkdocs-material pymdown-extensions mkdocs-mermaid2-plugin
       
-      - name: Build documentation
-        run: |
-          cd docs
-          mkdocs build
-          cd ..
+      #- name: Build documentation
+      #  run: |
+      #    cd docs
+      #    mkdocs build
+      #    cd ..
       
-      - name: Commit & push built docs
-        run: |
-          git config --local user.email "actions@github.com"
-          git config --local user.name "GitHub Actions"
-          git add docs/site/
-          git commit -m "docs: rebuild site [skip ci]" || echo "No changes to commit"
-          git push origin main
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      #- name: Commit & push built docs
+      #  run: |
+      #    git config --local user.email "actions@github.com"
+      #    git config --local user.name "GitHub Actions"
+      #    git add docs/site/
+      #   git commit -m "docs: rebuild site [skip ci]" || echo "No changes to commit"
+      #    git push origin main
+      #  env:
+      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
