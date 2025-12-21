@@ -19,7 +19,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
-          context: ./sifter
+          context: sifter
           platforms: linux/amd64
           push: true
           tags: ghcr.io/${{ github.repository }}/sifter:latest
